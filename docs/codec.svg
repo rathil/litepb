@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 408" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="grid" width="48" height="26" patternUnits="userSpaceOnUse" x="10" y="4">
+      <path d="M0 0 48 26M48 0 0 26" stroke="#dee8fc" stroke-width=".8"/>
+      <circle cx="24" cy="13" r="1.5" fill="#b5cbff"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".55" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge"><ellipse cx="250" cy="204" rx="250" ry="204" fill="url(#fade)"/></mask>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#e3edff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#79bcff"/>
+      <stop offset="1" stop-color="#2a5bff"/>
+    </linearGradient>
+    <path id="tile" d="M98 124Q88 119 98 114L240 37Q250 32 260 37L402 114Q412 119 402 124L260 201Q250 206 240 201Z"/>
+    <g id="sheet" stroke="#4876ee" stroke-width="1.5">
+      <path fill="#d2e2ff" d="M93 119v12q0 3 5 5l142 77q10 5 20 0l142-77q5-2 5-5v-12"/>
+      <path fill="#a8c6ff" d="M250 215.5q5 0 10-2.5l142-77q5-2 5-5v-12l-157 84Z"/>
+      <use href="#tile" fill="url(#face)"/>
+    </g>
+    <g id="bit">
+      <path fill="#1741da" d="M0 0v17l16 9 16-9V0Z"/>
+      <path fill="#3671ff" d="M0 0v17l16 9V9Z"/>
+      <path fill="#8bbfff" d="M0 0l16-9 16 9-16 9Z"/>
+    </g>
+  </defs>
+  <rect width="500" height="408" fill="url(#grid)" mask="url(#edge)"/>
+  <use href="#tile" y="174" fill="#e1eaff"/>
+  <use href="#sheet" y="146"/>
+  <g stroke="#82a7ff" stroke-width="1.4">
+    <path d="m141 272 109 59 109-59M176 266l74 40 74-40"/>
+    <path stroke-dasharray="4 5" d="M98 119v146m304-146v146M250 119v227"/>
+  </g>
+  <path fill="#1741c9" d="M93 189v22q0 3 5 5l142 77q10 5 20 0l142-77q5-2 5-5v-22Z"/>
+  <path fill="#3168ff" d="M93 189v22q0 3 5 5l142 77q5 2.5 10 2.5V199Z"/>
+  <use href="#tile" y="70" fill="url(#blue)" stroke="#275bff" stroke-width="1.5"/>
+  <g stroke="#aad8ff" stroke-width="1.25">
+    <path d="m116 189 134 73 134-73m-251-6 117 64 117-64m-215-5 98 53 98-53"/>
+    <path stroke-width="5" stroke-dasharray="1 9" d="m116 213 99 54"/>
+  </g>
+  <g fill="#a0f4ff">
+    <circle cx="365" cy="223" r="3"/><circle cx="376" cy="217" r="3"/><circle cx="387" cy="211" r="3"/>
+  </g>
+  <use href="#sheet"/>
+  <g transform="matrix(.96 .52 -.96 .52 250 119)" stroke="#2555e7" stroke-width="11">
+    <path d="m-26-26-26 26 26 26M26-26 52 0 26 26M13-38l-26 76"/>
+  </g>
+  <use href="#bit" x="47" y="206"/>
+  <use href="#bit" transform="translate(410 62) scale(.8)"/>
+  <use href="#bit" transform="translate(138 343) scale(.65)"/>
+  <g stroke="#4771d8" stroke-width="1.4">
+    <path d="M54 61h60l58 31M326 296l78 42h46"/>
+    <circle fill="#2555e7" cx="172" cy="92" r="3"/>
+    <circle fill="#2555e7" cx="326" cy="296" r="3"/>
+  </g>
+  <g font-family="monospace" font-size="17" font-weight="bold" fill="#1e479f">
+    <text x="50" y="50">.proto</text>
+    <text x="413" y="327">.go</text>
+  </g>
+</svg>

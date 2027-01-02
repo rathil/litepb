@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="go-import" content="litepb.com git https://github.com/rathil/litepb">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LitePB — Protobuf for Go</title>
+  <meta name="description" content="Generate Go structs and binary codecs from proto3 schemas with protoc-gen-litepb. Choose from three generation modes, use object pools, or add custom types.">
+  <link rel="canonical" href="https://litepb.com/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" width="36" height="36" alt="">LitePB</a>
+    <nav>
+      <a href="https://github.com/rathil/litepb#readme">Documentation</a>
+      <a href="https://github.com/rathil/litepb">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <code class="tool">protoc-gen-litepb</code>
+        <h1>Protobuf for <em>Go</em></h1>
+        <p>LitePB generates Go structs and binary codecs from proto3 schemas. By default, the generated code needs only the Go standard library.</p>
+        <div class="install">
+          <code>go install litepb.com/cmd/<wbr>protoc-gen-litepb@latest</code>
+          <button type="button" aria-label="Copy install command" title="Copy install command" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="3"/>
+              <path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
+            </svg>
+          </button>
+          <span role="status"></span>
+        </div>
+        <div class="start">
+          <a href="#modes">View modes <span aria-hidden="true">↓</span></a>
+          <span>Go 1.23+ · protoc</span>
+        </div>
+      </div>
+      <img class="diagram" src="codec.svg" width="500" height="408" alt="">
+    </section>
+    <section id="modes">
+      <h2>Generation modes</h2>
+      <div class="columns">
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a10 10 0 1 1 18 0H3ZM12 14l5-6"/><circle cx="12" cy="14" r="1.5"/></svg>
+            SPEED <small>default</small>
+          </h3>
+          <p>LitePB precomputes field tags and unrolls the loops that read and write varints.</p>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5M21 7l-5 5 5 5M12 4v16"/></svg>
+            CODE_SIZE
+          </h3>
+          <p>LitePB generates less code by sharing helper functions within each schema.</p>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>
+            LITE_RUNTIME
+          </h3>
+          <p>Codecs for different schemas share the <a href="https://github.com/rathil/litepb/tree/main/wire"><code>litepb.com/wire</code></a> package for encoding and decoding.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector('.install button');
+    if (navigator.clipboard) {
+      button.hidden = false;
+      const status = document.querySelector('.install [role="status"]');
+      let timer;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.querySelector('.install code').textContent);
+          status.textContent = 'Copied';
+        } catch {
+          status.textContent = 'Please copy the command manually';
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => status.textContent = '', 2000);
+      });
+    }
+  </script>
+</body>
+</html>
